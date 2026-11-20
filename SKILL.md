@@ -1,6 +1,6 @@
 ---
 name: scala-react-functional-course
-description: Design, implement, refactor, or review this course's Scala 3 backend and React TypeScript frontend under its mandatory functional-programming and software-organization rules. Use for course projects that require Cats Effect IO, typed service boundaries, declarative API routing, pure React data flow, Tailwind, or a compliance audit. Do not apply these course-specific constraints to unrelated Scala or React projects.
+description: Design, implement, refactor, or review this course's Scala 3 backend, React TypeScript frontend, and Blender/Godot game work under its mandatory functional-programming and software-organization rules. Use for course projects that require Cats Effect IO, typed service boundaries, declarative API routing, pure React data flow, Tailwind, functional game-state transitions, 3D asset generation, or a compliance audit. Do not apply these course-specific constraints to unrelated Scala, React, or game projects.
 ---
 
 # Scala + React Functional Software Design
@@ -34,10 +34,11 @@ Never weaken a higher-priority rule to match sample code. Samples illustrate dom
 1. Read `references/compliance-rules.md` before writing or reviewing project code. It is mandatory for every invocation.
 2. Read `references/backend-scala.md` when the task touches Scala, APIs, services, authentication, SQL, tables, routing, transactions, or serialization.
 3. Read `references/frontend-react.md` when the task touches React, TypeScript, pages, state, components, API callers, routing, or styling.
-4. For a full-project review, also read `references/review-checklist.md` and inspect both dependency manifests and source trees before changing code.
-5. Identify the business domains, trusted boundaries, effects, closed states, and page regions before choosing files. Make ownership visible in the directory tree.
-6. Implement the smallest compliant structure. Preserve the main business steps in each API `plan` and the main business regions in each page `index.tsx`.
-7. Verify with the project's formatter, type checker, compiler, tests, and build commands. Then run the structural and forbidden-pattern checks from the review checklist.
+4. Read `references/game-development.md` when the task touches Blender, Godot, game logic, 3D assets, animation, TokenHub, model generation, or game/backend integration.
+5. For a full-project review, also read `references/review-checklist.md` and inspect both dependency manifests and source trees before changing code.
+6. Identify the business domains, trusted boundaries, effects, closed states, and page or game regions before choosing files. Make ownership visible in the directory tree.
+7. Implement the smallest compliant structure. Preserve the main business steps in each API `plan`, the main business regions in each page `index.tsx`, and pure game-state transitions behind engine adapters.
+8. Verify with the project's formatter, type checker, compiler, tests, and build commands. Then run the structural and forbidden-pattern checks from the review checklist.
 
 ## Non-negotiable review behavior
 
@@ -54,7 +55,9 @@ When generating code, every snippet and every created file must itself be compli
 - Frontend: shared `components/ui/` only for reusable UI primitives; page-specific components, hooks, objects, functions, and stores stay beside the page.
 - React data flow: user actions update core state, pure functions derive display data, function components render it, and effects stay in hooks, event handlers, or API infrastructure.
 - Styling: Tailwind is the declared style system. Avoid custom CSS unless the requirement cannot reasonably be expressed with Tailwind.
+- Game/3D: Blender owns modeling, rigging, and animation; Godot is the demonstrated engine. Keep gameplay state immutable, express updates as pure event-to-state transitions, and isolate engine or scene mutation in boundary adapters.
+- Game persistence: the Godot client uses authenticated backend APIs; Scala 3, Cats Effect, and PostgreSQL own trusted identity conversion and persistent player progress.
 
 ## Source provenance
 
-This skill was synthesized from the course's `rules.txt`, lecture decks 1–5, the provided backend/frontend and student samples, and the referenced `Zzzaurak/Scala-course-skills` repository. The current source set did not contain the mentioned class-note screenshot; incorporate it later at priority level 3 without overriding the rules or decks.
+This skill was synthesized from the course's `rules.txt`, lecture decks 1–6, the provided backend/frontend and student samples, and the referenced `Zzzaurak/Scala-course-skills` repository. The current source set did not contain the mentioned class-note screenshot; incorporate it later at priority level 3 without overriding the rules or decks.

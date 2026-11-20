@@ -88,6 +88,16 @@ Verify at least these flows when present:
 - A core-state update recomputing display data without mutation.
 - Frontend API name matching the backend-derived name.
 
+When a Godot game or generated 3D assets are present, also verify:
+
+- Gameplay transitions are pure and use immutable state; Godot callbacks only adapt engine events and apply explicit commands.
+- Finite match, player, action, cooldown, and objective states use closed types with exhaustive handling.
+- Blender export and Godot import preserve scale, materials, rigging, animation, and collision behavior required by the task.
+- TokenHub credentials are absent from source, logs, and prompts; `hy-3d-3.1` calls stay within the 30-generation allowance and match the requested output count exactly.
+- Login converts the external token to trusted identity at the route boundary, and typed player progress restores correctly.
+- Collect-once progress is idempotent, play-time updates are not double-counted, and all save triggers preserve the same domain invariants.
+- Paid generation has an approved plan, output count, settings, and cost ceiling before submission.
+
 ## 9. Report precisely
 
 For each mandatory failure, report:
